@@ -1,0 +1,43 @@
+/tmp/probe3.lean:4:45: error: Tactic `decide` failed for proposition
+  integralFrom [1, -1] 0 = 1 / 2
+because its `Decidable` instance
+  instDecidableEqRat (integralFrom [1, -1] 0) (1 / 2)
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqRat`, `Int.decEq`, `Int.instDecidableEq`, and `instDecidableEqRat.decEq`, reduction got stuck at the `Decidable` instance
+  match ((↑1 / (↑0 + 1)).add (integralFrom [-1] (0 + 1))).num, (Rat.mul 1 (Rat.inv 2)).num with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+/tmp/probe3.lean:5:48: error: Tactic `decide` failed for proposition
+  ↑2 / 3 + 1 / 6 < 1
+because its `Decidable` instance
+  (↑2 / 3 + 1 / 6).instDecidableLt 1
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `Int.decLt`, `Int.decNonneg`, and `Rat.instDecidableLt`, reduction got stuck at the `Decidable` instance
+  match (↑2 / 3 + 1 / 6).blt 1, true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/tmp/probe3.lean:6:34: error: Tactic `decide` failed for proposition
+  2 / 3 < 1
+because its `Decidable` instance
+  (2 / 3).instDecidableLt 1
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `Int.decLt`, `Int.decNonneg`, and `Rat.instDecidableLt`, reduction got stuck at the `Decidable` instance
+  match (2 / 3).blt 1, true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+EXIT:1

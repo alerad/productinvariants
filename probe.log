@@ -1,0 +1,23 @@
+/tmp/probe.lean:4:58: error: Tactic `decide` failed for proposition
+  ({2, 3}.sort fun x1 x2 => x1 ≤ x2) = [2, 3]
+because its `Decidable` instance
+  instDecidableEqList ({2, 3}.sort fun x1 x2 => x1 ≤ x2) [2, 3]
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instance `instDecidableEqList`, reduction got stuck at the `Decidable` instance
+  match {2, 3}.sort fun x1 x2 => x1 ≤ x2 with
+  | [] =>
+    match [2, 3] with
+    | [] => isTrue ⋯
+    | head :: tail => isFalse ⋯
+  | a :: as =>
+    match [2, 3] with
+    | [] => isFalse ⋯
+    | b :: bs =>
+      match decEq a b with
+      | isTrue hab =>
+        match as.hasDecEq bs with
+        | isTrue habs => isTrue ⋯
+        | isFalse nabs => isFalse ⋯
+      | isFalse nab => isFalse ⋯
+EXIT:1
